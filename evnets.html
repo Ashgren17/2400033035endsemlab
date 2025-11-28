@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Event Handlers using useCallback</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useCallback, useState } = React;
+
+    function BookButton({ onBook, label }) {
+      console.log("Rendering child:", label);
+      return (
+        <button onClick={onBook} style={{ margin: "10px", padding: "10px" }}>
+          {label}
+        </button>
+      );
+    }
+
+    function App() {
+      const [count, setCount] = useState(0);
+
+      // Using useCallback to prevent recreation
+      const handleBookEvent = useCallback(() => {
+        console.log("Event booked!");
+      }, []);
+
+      console.log("App rendered");
+
+      return (
+        <div style={{ padding: "20px" }}>
+          <h2>Event Booking Portal</h2>
+
+          <BookButton onBook={handleBookEvent} label="Book Event 1" />
+          <BookButton onBook={handleBookEvent} label="Book Event 2" />
+          <BookButton onBook={handleBookEvent} label="Book Event 3" />
+
+          <br />
+
+          <button onClick={() => setCount(count + 1)}>
+            Re-render App ({count})
+          </button>
+
+          <p>Check the console to see handler memoization logs.</p>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
